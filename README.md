@@ -5,7 +5,8 @@ de Loja, Ecuador: el vuelo de **2024** (superficie afectada) y el de **2025**
 (revegetación). El mapa abre en modo cortina y permite ver cada año por
 separado.
 
-- Sitio: pendiente de publicación en Vercel.
+- Sitio: **https://geoportal-incendios-loja.vercel.app**
+- Código: **https://github.com/CesDiaz616/geoportal-incendios-loja**
 - Datos: ortofotos RGB de ~5 cm/píxel servidas por **Ellipsis Drive**.
 - Escena: ≈ 46 ha entre 2.240 y 2.496 m s. n. m.
 
@@ -42,6 +43,10 @@ petición `GetTile`, valida los índices y devuelve el PNG con caché inmutable.
 
 Consecuencias: no hay credenciales en el cliente, no se depende de que el
 servicio permita CORS y se evita su `cache-control: no-store`.
+
+La cortina usa **dos mapas Leaflet sincronizados** (uno por año) y recorta la
+caja que envuelve al de 2025. No se recortan los paneles internos de Leaflet
+porque miden 0 × 0: un `clip-path` en porcentaje los dejaría vacíos.
 
 ## Puesta en marcha
 
