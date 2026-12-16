@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f1f5f9;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.leaflet-container {
+  font-family: inherit;
+  background: #e2e8f0;
+  cursor: grab;
+}
+
+.leaflet-container:active {
+  cursor: grabbing;
+}
+
+/* La cortina arrastra con el puntero: sin selección de texto ni scroll táctil. */
+.cortina-manija {
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px;
+}
+
+.leaflet-control-attribution a {
+  color: #b45309;
+}
+
+.leaflet-bar a {
+  color: #0f172a;
+}
+
+.leaflet-control-scale-line {
+  border-color: rgba(15, 23, 42, 0.5);
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+}
